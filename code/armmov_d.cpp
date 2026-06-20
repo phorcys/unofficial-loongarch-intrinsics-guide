@@ -6,12 +6,12 @@ uint64_t armmov_d(eflags &ARMFLAGS, uint64_t a, int cond) {
   return dst;
 }
 
-#define ref_armmov_d(eflags, a, cond)                                       \
+#define ref_armmov_d(eflags, a, cond)                                          \
   ({                                                                           \
     uint16_t flags = eflags.raw;                                               \
-    asm volatile("x86mtflag %0, 0x3f\narmmov.d %1, %2\nx86mfflag %0, 0x3f" \
+    asm volatile("x86mtflag %0, 0x3f\narmmov.d %1, %2\nx86mfflag %0, 0x3f"     \
                  : "+r"(flags)                                                 \
-                 : "r"(a), "n"(cond)                                   \
+                 : "r"(a), "n"(cond)                                           \
                  : "memory");                                                  \
     eflags.raw = flags;                                                        \
     0;                                                                         \
