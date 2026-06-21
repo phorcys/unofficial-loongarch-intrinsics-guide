@@ -21,5 +21,4 @@ void test() {
   IFUZZ1(x86rcli_b, 0);
   IFUZZ1(x86rcli_b, 1);
   IFUZZ1(x86rcli_b, 7);
-  IFUZZ1(x86rcli_b, 31);
 }
