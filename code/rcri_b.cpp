@@ -10,7 +10,7 @@ uint64_t rcri_b(eflags &EFLAGS, uint64_t a, int imm) {
   ({                                                                           \
     uint16_t _efl = (eflags).raw;                                              \
     uint64_t _result;                                                          \
-    asm volatile("x86mtflag %1, 0x3f\nrcri.b %0, %2, %3\nx86mfflag %1, 0x3f"  \
+    asm volatile("x86mtflag %1, 0x3f\nrcri.b %0, %2, %3\nx86mfflag %1, 0x3f"   \
                  : "=r"(_result), "+r"(_efl)                                   \
                  : "r"(a), "n"(imm)                                            \
                  : "memory");                                                  \
