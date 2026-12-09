@@ -1,0 +1,13 @@
+// atomic_v_buff_add_i32 -- Atomically adds a 32-bit source into the addressed buffer element and returns its old contents.
+//
+// buff-carrier atomic: the addressed buffer location and the RMW happen on the buffer path; the CPU model computes the updated words (old -> dst[0..], updated -> the trailing dst words).
+//
+// Address formation and ordering [HW 2026-12-01, compute pipe]: the descriptor base
+// plus `UO12`, rounded down to the element width; the descriptor's byte size bounds
+// nothing and the per-lane index does not enter it.  Lanes that reach one address
+// serialise in lane order, each returning what the previous lane left, so the
+// per-lane old value is measured rather than undefined.
+
+u32 updated = atomic_v_buff_add_i32(src[0], src[1]);
+dst[0] = src[0];
+dst[1] = updated;

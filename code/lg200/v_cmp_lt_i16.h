@@ -1,0 +1,4 @@
+// v_cmp_lt_i16 -- Compares two signed 16-bit integers for less-than and writes a lane mask: `d[i] = (a[i] < b[i])`.
+//
+
+dst[0] = cmp_lt_i16(src[0], src[1]);

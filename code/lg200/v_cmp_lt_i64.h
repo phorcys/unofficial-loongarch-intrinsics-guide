@@ -1,0 +1,4 @@
+// v_cmp_lt_i64 -- Compares two signed 64-bit integers for less-than and writes a lane mask: `d[i] = (a[i] < b[i])`.
+//
+
+dst[0] = cmp_lt_i64(((u64)src[0] | ((u64)src[0+1] << 32)), ((u64)src[2] | ((u64)src[2+1] << 32)), policy);
